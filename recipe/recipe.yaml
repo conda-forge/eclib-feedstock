@@ -11,9 +11,6 @@ package:
 source:
   url: https://github.com/JohnCremona/eclib/archive/${{ version }}.tar.gz
   sha256: 99080cbba7e8ec80596c8993d2d4a382332b640e73031c92b2beef9ace31a871
-  patches:
-    - 0c8180b376f3711ed87bef1b816b978ae4730923.patch
-    - a2309cf87df9cd4ffa15574b858624a4414331b5.patch
 
 build:
   number: 0
