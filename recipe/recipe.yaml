@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  version: 20261210
+  name: eclib
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/JohnCremona/eclib/archive/${{ version }}.tar.gz
+  sha256: 99080cbba7e8ec80596c8993d2d4a382332b640e73031c92b2beef9ace31a871
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - libtool
+    - automake
+    - make
+  host:
+    - pari
+    - ntl
+    - libflint
+    - mpfr
+    - gmp
+    - gf2x
+  run_exports:
+    - ${{ pin_subpackage('eclib', upper_bound='x') }}
+
+tests:
+  - script:
+      - test -f ${PREFIX}/include/eclib/arith.h
+      - test ! -f ${PREFIX}/lib/libec.a
+      - if: osx
+        then: test -f ${PREFIX}/lib/libec.dylib
+      - if: linux
+        then: test -f ${PREFIX}/lib/libec.so
+
+about:
+  license: GPL-2.0-or-later
+  license_file: COPYING
+  summary: |
+    The eclib package includes mwrank (for 2-descent on elliptic curves over Q) and
+    modular symbol code used to create the elliptic curve database.
+  homepage: https://github.com/JohnCremona/eclib
+  repository: https://github.com/JohnCremona/eclib
+
+extra:
+  recipe-maintainers:
+    - isuruf
+    - saraedum

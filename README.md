@@ -10,7 +10,6 @@ Package license: GPL-2.0-or-later
 Summary: The eclib package includes mwrank (for 2-descent on elliptic curves over Q) and
 modular symbol code used to create the elliptic curve database.
 
-
 Development: https://github.com/JohnCremona/eclib
 
 Current build status
